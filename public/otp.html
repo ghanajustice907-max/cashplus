@@ -34,15 +34,17 @@
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-light);
       color: var(--text-dark);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      width: 100%;
     }
 
     header {
       background-color: #ffffff;
       border-bottom: 1px solid #e2e8f0;
-      padding: 16px 6%;
+      padding: 14px 5%;
       display: flex;
       justify-content: flex-start;
       align-items: center;
@@ -55,13 +57,14 @@
     .nav-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
     }
 
     .logo-mark {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
     }
 
     .brand-text {
@@ -69,7 +72,7 @@
     }
 
     .main-title {
-      font-size: 18px;
+      font-size: clamp(16px, 4vw, 18px);
       font-weight: 900;
       letter-spacing: 0.5px;
     }
@@ -83,10 +86,10 @@
     }
 
     .subtitle {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       color: var(--teal);
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
     }
 
     .form-side {
@@ -95,7 +98,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 40px 20px;
+      padding: clamp(20px, 5vw, 40px) clamp(12px, 4vw, 20px);
     }
 
     .verify-card {
@@ -105,7 +108,7 @@
       border-radius: 24px;
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.01);
       border: 1px solid #e2e8f0;
-      padding: 36px 36px 28px 36px;
+      padding: clamp(24px, 6vw, 36px) clamp(18px, 6vw, 36px) clamp(20px, 5vw, 28px);
       text-align: center;
       position: relative;
     }
@@ -144,9 +147,9 @@
 
     .illustration-wrapper {
       position: relative;
-      width: 86px;
-      height: 66px;
-      margin: 0 auto 22px auto;
+      width: clamp(72px, 20vw, 86px);
+      height: clamp(56px, 15vw, 66px);
+      margin: 0 auto 20px auto;
     }
 
     .sms-bubble {
@@ -177,7 +180,7 @@
     }
 
     h2.heading {
-      font-size: 22px;
+      font-size: clamp(19px, 5vw, 22px);
       font-weight: 800;
       letter-spacing: 0.4px;
       color: var(--text-dark);
@@ -186,7 +189,7 @@
     }
 
     p.description {
-      font-size: 14px;
+      font-size: clamp(13px, 3.6vw, 14px);
       font-weight: 500;
       color: var(--text-gray);
       line-height: 1.5;
@@ -197,14 +200,14 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--teal);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .timer-text {
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text-gray);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .message-box {
@@ -216,6 +219,7 @@
       margin-bottom: 16px;
       line-height: 1.4;
       text-align: left;
+      word-break: break-word;
     }
 
     #error-message {
@@ -232,19 +236,21 @@
 
     .otp-container {
       display: flex;
-      gap: 10px;
+      gap: clamp(5px, 2vw, 10px);
       justify-content: center;
       width: 100%;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .otp-input {
-      width: 48px;
-      height: 54px;
+      flex: 1;
+      min-width: 0;
+      max-width: 48px;
+      height: clamp(46px, 12vw, 54px);
       border: 1.5px solid var(--border-color);
       border-radius: 12px;
       text-align: center;
-      font-size: 20px;
+      font-size: clamp(17px, 4.5vw, 20px);
       font-weight: 700;
       color: var(--text-dark);
       background-color: #ffffff;
@@ -268,12 +274,14 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       color: var(--teal);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      padding: 6px 10px;
       transition: opacity 0.15s ease;
     }
 
@@ -290,17 +298,18 @@
       width: 17px;
       height: 17px;
       stroke-width: 2.5;
+      flex-shrink: 0;
     }
 
     .verify-btn {
       width: 100%;
-      height: 52px;
+      height: 50px;
       background-color: #cbd5e1;
       color: #ffffff;
       border: none;
       border-radius: 12px;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: not-allowed;
       transition: background-color 0.2s, transform 0.1s;
@@ -328,12 +337,13 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      margin-top: 28px;
-      padding-top: 16px;
+      margin-top: 24px;
+      padding-top: 14px;
       border-top: 1px solid #f1f5f9;
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-gray);
+      flex-wrap: wrap;
     }
 
     .disclaimer-footer svg {
@@ -376,15 +386,10 @@
 
     @media (max-width: 480px) {
       .verify-card {
-        padding: 28px 20px 22px 20px;
+        border-radius: 20px;
       }
-      .otp-container {
-        gap: 6px;
-      }
-      .otp-input {
-        width: 42px;
-        height: 48px;
-        font-size: 18px;
+      .resend-btn {
+        margin-bottom: 20px;
       }
     }
   </style>
