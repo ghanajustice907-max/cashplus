@@ -21,7 +21,7 @@
             --white: #ffffff;
             --text-dark: #122224;
             --text-gray: #4A5D60;
-            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-bg: rgba(255, 255, 255, 0.85);
             --glass-border: rgba(0, 143, 149, 0.15);
             --glass-shadow: 0 12px 32px rgba(0, 143, 149, 0.1);
         }
@@ -33,33 +33,45 @@
             font-family: 'Cairo', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: #F3F9F9;
             color: var(--text-dark);
             overflow-x: hidden;
             position: relative;
+            width: 100%;
         }
 
         /* Decorative Background Orbs */
+        .orb-container {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+
         .orb {
             position: absolute;
             border-radius: 50%;
             filter: blur(80px);
-            z-index: -1;
             animation: float 15s infinite alternate ease-in-out;
         }
 
         .orb-1 {
-            width: 450px;
-            height: 450px;
+            width: clamp(220px, 35vw, 450px);
+            height: clamp(220px, 35vw, 450px);
             background: rgba(0, 143, 149, 0.25);
-            top: -100px;
-            right: -100px;
+            top: -80px;
+            right: -80px;
         }
 
         .orb-2 {
-            width: 350px;
-            height: 350px;
+            width: clamp(200px, 30vw, 350px);
+            height: clamp(200px, 30vw, 350px);
             background: rgba(245, 185, 19, 0.2);
             bottom: 10%;
             left: 5%;
@@ -67,8 +79,8 @@
         }
 
         .orb-3 {
-            width: 380px;
-            height: 380px;
+            width: clamp(200px, 32vw, 380px);
+            height: clamp(200px, 32vw, 380px);
             background: rgba(0, 143, 149, 0.15);
             top: 40%;
             right: 30%;
@@ -77,8 +89,8 @@
 
         @keyframes float {
             0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(-40px, 40px) scale(1.08); }
-            100% { transform: translate(20px, -50px) scale(0.95); }
+            50% { transform: translate(-30px, 30px) scale(1.06); }
+            100% { transform: translate(20px, -40px) scale(0.95); }
         }
 
         /* Navbar with Cash Plus Identity */
@@ -86,7 +98,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 5%;
+            padding: 14px 5%;
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -96,17 +108,18 @@
             z-index: 100;
         }
 
-        /* Cash Plus Logo Branding */
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             text-decoration: none;
+            z-index: 102;
         }
 
         .logo-mark {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
         }
 
         .logo-text {
@@ -116,7 +129,7 @@
         }
 
         .logo-title {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 900;
             letter-spacing: 0.2px;
         }
@@ -134,7 +147,8 @@
 
         .nav-links {
             display: flex;
-            gap: 30px;
+            gap: 28px;
+            align-items: center;
         }
 
         .nav-links a {
@@ -149,39 +163,51 @@
             color: var(--teal);
         }
 
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--teal-dark);
+            cursor: pointer;
+            padding: 6px;
+            z-index: 102;
+        }
+
         /* Hero Section */
         .hero {
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 60px 5%;
-            min-height: 82vh;
-            gap: 50px;
-            flex-wrap: wrap;
+            min-height: calc(100vh - 70px);
+            max-width: 1320px;
+            margin: 0 auto;
+            gap: 48px;
         }
 
         .hero-content {
             flex: 1.1;
-            min-width: 320px;
+            width: 100%;
             text-align: right;
         }
 
         .badges {
             display: flex;
-            gap: 12px;
-            margin-bottom: 30px;
+            gap: 10px;
+            margin-bottom: 24px;
             flex-wrap: wrap;
         }
 
         .badge {
             background: rgba(0, 143, 149, 0.08);
             backdrop-filter: blur(10px);
-            padding: 8px 18px;
+            padding: 8px 16px;
             border-radius: 50px;
             border: 1px solid rgba(0, 143, 149, 0.2);
             font-weight: 700;
             font-size: 13px;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             color: var(--teal-dark);
@@ -192,9 +218,9 @@
         }
 
         .hero-content h1 {
-            font-size: 3rem;
+            font-size: clamp(1.9rem, 4vw, 3rem);
             line-height: 1.3;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-weight: 900;
             color: var(--teal-dark);
         }
@@ -219,9 +245,9 @@
         }
 
         .hero-content p {
-            font-size: 1.15rem;
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
             color: var(--text-gray);
-            margin-bottom: 35px;
+            margin-bottom: 30px;
             line-height: 1.8;
             max-width: 600px;
         }
@@ -229,33 +255,33 @@
         /* Calculator Wrapper */
         .calculator-wrapper {
             flex: 0.9;
-            min-width: 350px;
+            width: 100%;
             display: flex;
             justify-content: center;
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             border-radius: 24px;
             box-shadow: var(--glass-shadow);
             border: 1.5px solid var(--glass-border);
             width: 100%;
             max-width: 440px;
-            padding: 35px 28px;
+            padding: 32px 26px;
             transition: transform 0.3s ease;
         }
 
         .glass-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
         }
 
         .calc-header {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         .calc-header h2 {
-            font-size: 24px;
+            font-size: clamp(20px, 2.5vw, 24px);
             font-weight: 800;
             color: var(--teal-dark);
             margin-bottom: 6px;
@@ -268,7 +294,7 @@
         }
 
         .input-group {
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         .label-row {
@@ -276,6 +302,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
+            gap: 8px;
         }
 
         .label-row label {
@@ -285,32 +312,36 @@
         }
 
         .label-row span {
-            font-size: 18px;
+            font-size: clamp(16px, 2vw, 18px);
             color: var(--teal);
             font-weight: 800;
         }
 
+        /* Range Slider (WebKit & Firefox) */
         input[type=range] {
             -webkit-appearance: none;
+            appearance: none;
             width: 100%;
             background: transparent;
-            direction: ltr; /* Ensure native slider works consistently */
+            direction: ltr;
+            cursor: pointer;
         }
 
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            height: 22px;
-            width: 22px;
+            height: 24px;
+            width: 24px;
             border-radius: 50%;
             background: var(--teal);
             cursor: pointer;
-            margin-top: -8px;
+            margin-top: -9px;
             box-shadow: 0 2px 8px rgba(0, 143, 149, 0.5);
             border: 2px solid white;
-            transition: background 0.1s;
+            transition: background 0.15s;
         }
 
-        input[type=range]::-webkit-slider-thumb:hover {
+        input[type=range]::-webkit-slider-thumb:hover,
+        input[type=range]::-webkit-slider-thumb:active {
             background: var(--yellow);
             box-shadow: 0 2px 8px rgba(245, 185, 19, 0.5);
         }
@@ -318,7 +349,23 @@
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
             height: 6px;
+            background: rgba(0, 143, 149, 0.15);
+            border-radius: 4px;
+        }
+
+        input[type=range]::-moz-range-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: var(--teal);
             cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 143, 149, 0.5);
+            border: 2px solid white;
+        }
+
+        input[type=range]::-moz-range-track {
+            width: 100%;
+            height: 6px;
             background: rgba(0, 143, 149, 0.15);
             border-radius: 4px;
         }
@@ -333,13 +380,14 @@
         }
 
         .result-box {
-            background: rgba(0, 143, 149, 0.05);
+            background: rgba(0, 143, 149, 0.06);
             border-radius: 16px;
-            padding: 18px 20px;
+            padding: 16px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
+            gap: 10px;
+            margin-bottom: 24px;
             border: 1px solid rgba(0, 143, 149, 0.15);
         }
 
@@ -350,7 +398,7 @@
         }
 
         .result-box .monthly-payment {
-            font-size: 24px;
+            font-size: clamp(20px, 3vw, 24px);
             color: var(--teal);
             font-weight: 800;
         }
@@ -360,7 +408,7 @@
             background-color: var(--teal);
             color: white;
             border: none;
-            padding: 16px;
+            padding: 15px;
             border-radius: 14px;
             font-size: 17px;
             font-weight: 800;
@@ -389,35 +437,38 @@
 
         /* Features Section */
         .about {
-            padding: 80px 5%;
+            padding: 70px 5%;
             text-align: center;
+            max-width: 1320px;
+            margin: 0 auto;
         }
 
         .about h2 {
-            font-size: 2.3rem;
+            font-size: clamp(1.65rem, 3.2vw, 2.3rem);
             font-weight: 800;
             color: var(--teal-dark);
             margin-bottom: 12px;
         }
 
         .about .subtitle-section {
-            font-size: 1.1rem;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
             color: var(--text-gray);
-            margin-bottom: 50px;
+            margin-bottom: 45px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
         }
 
         .feature-card {
             background: var(--glass-bg);
             border-radius: 20px;
-            padding: 40px 25px;
+            padding: 35px 22px;
             backdrop-filter: blur(12px);
             border: 1.5px solid var(--glass-border);
             box-shadow: var(--glass-shadow);
@@ -426,13 +477,13 @@
         }
 
         .feature-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-8px);
             box-shadow: 0 16px 36px rgba(0, 143, 149, 0.15);
         }
 
         .feature-card .icon-box {
-            width: 75px;
-            height: 75px;
+            width: 70px;
+            height: 70px;
             background: rgba(0, 143, 149, 0.1);
             border-radius: 50%;
             display: flex;
@@ -440,7 +491,7 @@
             justify-content: center;
             margin: 0 auto 20px;
             color: var(--teal);
-            font-size: 2rem;
+            font-size: 1.8rem;
             transition: background 0.3s, color 0.3s;
         }
 
@@ -450,10 +501,10 @@
         }
 
         .feature-card h3 {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: 800;
             color: var(--teal-dark);
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .feature-card p {
@@ -466,25 +517,20 @@
         footer {
             background: var(--teal-dark);
             color: white;
-            padding: 60px 5% 25px;
-            margin-top: 60px;
+            padding: 55px 5% 25px;
+            margin-top: 50px;
         }
 
         .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-col {
-            flex: 1;
-            min-width: 220px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            max-width: 1320px;
+            margin: 0 auto 40px;
         }
 
         .footer-col .logo-container {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .footer-col .logo-cash { color: #ffffff; }
@@ -494,11 +540,11 @@
             font-size: 14px;
             line-height: 1.7;
             margin-bottom: 20px;
-            max-width: 280px;
+            max-width: 300px;
         }
 
         .footer-col h4 {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             color: var(--yellow);
             font-size: 17px;
             font-weight: 700;
@@ -535,8 +581,8 @@
         }
 
         .social-icons a {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             display: flex;
@@ -544,6 +590,7 @@
             justify-content: center;
             font-size: 1.1rem;
             color: white;
+            margin-bottom: 0;
             transition: background 0.3s, color 0.3s;
         }
 
@@ -554,18 +601,22 @@
 
         .copyright {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 25px;
+            padding-top: 22px;
             text-align: center;
             color: #A2C2C5;
             font-size: 13px;
+            max-width: 1320px;
+            margin: 0 auto;
         }
 
-        /* Responsive */
+        /* Tablet & Small Desktop Breakpoint */
         @media (max-width: 968px) {
             .hero {
                 flex-direction: column;
                 text-align: center;
                 padding: 40px 5%;
+                min-height: auto;
+                gap: 35px;
             }
             .hero-content {
                 text-align: center;
@@ -577,8 +628,84 @@
                 margin-left: auto;
                 margin-right: auto;
             }
-            .hero-content h1 {
-                font-size: 2.4rem;
+        }
+
+        /* Mobile Navigation & Layout Breakpoint */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 68px;
+                right: 0;
+                left: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                gap: 0;
+                border-bottom: 1px solid var(--glass-border);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.35s ease;
+            }
+
+            .nav-links.active {
+                max-height: 300px;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 15px 5%;
+                text-align: right;
+                border-top: 1px solid rgba(0, 143, 149, 0.08);
+            }
+
+            .about {
+                padding: 50px 5%;
+            }
+        }
+
+        /* Extra Small Mobile Screens (<= 420px) */
+        @media (max-width: 420px) {
+            nav {
+                padding: 12px 4%;
+            }
+
+            .logo-mark {
+                width: 34px;
+                height: 34px;
+            }
+
+            .logo-title {
+                font-size: 16px;
+            }
+
+            .hero {
+                padding: 30px 4%;
+            }
+
+            .badge {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .glass-card {
+                padding: 24px 18px;
+                border-radius: 20px;
+            }
+
+            .result-box {
+                flex-direction: column;
+                text-align: center;
+                gap: 4px;
+            }
+
+            .btn-apply {
+                font-size: 16px;
+                padding: 14px;
             }
         }
     </style>
@@ -586,14 +713,15 @@
 
 <body>
 
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="orb-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 
     <!-- Navigation Bar -->
     <nav>
         <a href="#home" class="logo-container">
-            <!-- Cash Plus Official Bird-Sphere Logo Symbol -->
             <svg class="logo-mark" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="46" fill="#008F95" />
                 <path d="M 12,56 A 46 46 0 0 0 88 56 C 77,75 56,92 12,56 Z" fill="#F5B913" />
@@ -608,7 +736,12 @@
                 <div class="logo-subtitle">MOBILE</div>
             </div>
         </a>
-        <div class="nav-links">
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="القائمة">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-links" id="nav-links">
             <a href="#home">الرئيسية</a>
             <a href="#about">لماذا كاش بلوس؟</a>
             <a href="#faq">الأسئلة الشائعة</a>
@@ -636,7 +769,7 @@
 
                 <div class="input-group">
                     <div class="label-row">
-                        <label>مبلغ القرض</label>
+                        <label for="amount-slider">مبلغ القرض</label>
                         <span id="amount-display">5,000 درهم</span>
                     </div>
                     <input type="range" id="amount-slider" min="1000" max="50000" step="500" value="5000">
@@ -648,7 +781,7 @@
 
                 <div class="input-group">
                     <div class="label-row">
-                        <label>مدة السداد</label>
+                        <label for="term-slider">مدة السداد</label>
                         <span id="term-display">12 شهراً</span>
                     </div>
                     <input type="range" id="term-slider" min="3" max="24" step="1" value="12">
@@ -698,10 +831,10 @@
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer id="contact">
         <div class="footer-content">
             <div class="footer-col">
-                <div class="logo-container" style="margin-bottom: 20px;">
+                <div class="logo-container">
                     <svg class="logo-mark" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="46" fill="#ffffff" />
                         <path d="M 12,56 A 46 46 0 0 0 88 56 C 77,75 56,92 12,56 Z" fill="#F5B913" />
@@ -744,13 +877,34 @@
     </footer>
 
     <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        // Close mobile menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+
+        // Loan Calculator Logic
         const amountSlider = document.getElementById('amount-slider');
         const termSlider = document.getElementById('term-slider');
         const amountDisplay = document.getElementById('amount-display');
         const termDisplay = document.getElementById('term-display');
         const paymentDisplay = document.getElementById('payment-display');
 
-        // Reasonable annual interest rate for consumer micro-loans in Morocco (approx 8.5% p.a.)
         const ANNUAL_INTEREST_RATE = 0.085;
 
         function calculateEMI() {
@@ -762,9 +916,7 @@
             amountDisplay.textContent = principal.toLocaleString('ar-MA') + ' درهم';
             
             let termText = months + ' أشهر';
-            if (months === 3) termText = '3 أشهر';
-            else if (months === 12) termText = '12 شهراً';
-            else if (months === 24) termText = '24 شهراً';
+            if (months >= 3 && months <= 10) termText = months + ' أشهر';
             else termText = months + ' شهراً';
             termDisplay.textContent = termText;
 
