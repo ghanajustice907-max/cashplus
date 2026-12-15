@@ -42,31 +42,39 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 40px 20px;
+            padding: 32px 16px;
             overflow-x: hidden;
             position: relative;
+            width: 100%;
         }
 
         /* Decorative Background Orbs */
-        .orb {
+        .orb-container {
             position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
             border-radius: 50%;
             filter: blur(80px);
-            z-index: -1;
             animation: float 15s infinite alternate ease-in-out;
         }
 
         .orb-1 {
-            width: 400px;
-            height: 400px;
+            width: clamp(220px, 35vw, 400px);
+            height: clamp(220px, 35vw, 400px);
             background: rgba(0, 143, 149, 0.2);
             top: -10%;
             left: -5%;
         }
 
         .orb-2 {
-            width: 350px;
-            height: 350px;
+            width: clamp(200px, 30vw, 350px);
+            height: clamp(200px, 30vw, 350px);
             background: rgba(245, 185, 19, 0.15);
             bottom: -5%;
             right: -5%;
@@ -86,11 +94,12 @@
             border: 1.5px solid var(--glass-border);
             box-shadow: var(--glass-shadow);
             width: 100%;
-            max-width: 520px;
+            max-width: 540px;
             border-radius: 24px;
-            padding: 35px 30px;
+            padding: 34px 28px;
             position: relative;
             overflow: hidden;
+            margin: auto;
         }
 
         .form-container::before {
@@ -109,12 +118,13 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
 
         .logo-mark {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
         }
 
         .logo-text {
@@ -141,11 +151,11 @@
 
         .form-header {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         .form-header h2 {
-            font-size: 24px;
+            font-size: clamp(20px, 3vw, 24px);
             font-weight: 800;
             color: var(--teal-dark);
             margin-bottom: 6px;
@@ -154,7 +164,7 @@
         .form-header p {
             font-size: 14px;
             color: var(--text-gray);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             font-weight: 600;
         }
 
@@ -168,8 +178,8 @@
 
         .progress-segment {
             height: 6px;
-            width: 33%;
-            background-color: rgba(0, 143, 149, 0.1);
+            flex: 1;
+            background-color: rgba(0, 143, 149, 0.12);
             border-radius: 10px;
             transition: all 0.4s ease;
         }
@@ -180,7 +190,7 @@
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             position: relative;
         }
 
@@ -189,7 +199,7 @@
             font-size: 14px;
             font-weight: 700;
             color: var(--teal-dark);
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             text-align: right;
         }
 
@@ -197,11 +207,12 @@
             position: relative;
             display: flex;
             align-items: center;
+            width: 100%;
         }
 
         .input-wrapper i {
             position: absolute;
-            right: 15px;
+            right: 14px;
             color: #94A3B8;
             font-size: 14px;
             pointer-events: none;
@@ -209,7 +220,7 @@
 
         .form-control {
             width: 100%;
-            padding: 13px 42px 13px 15px;
+            padding: 13px 40px 13px 14px;
             border: 1.5px solid #E2E8F0;
             border-radius: 12px;
             font-size: 14.5px;
@@ -221,20 +232,21 @@
             text-align: right;
         }
 
-        /* Select styling override */
         select.form-control {
             appearance: none;
+            -webkit-appearance: none;
             background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23008F95' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: left 14px center;
             background-size: 16px;
+            padding-right: 14px;
             padding-left: 36px;
         }
 
         textarea.form-control {
-            padding-right: 15px;
+            padding-right: 14px;
             resize: vertical;
-            min-height: 90px;
+            min-height: 86px;
         }
 
         .form-control:focus {
@@ -251,36 +263,39 @@
         /* Moroccan phone format */
         .phone-input-group {
             display: flex;
-            gap: 10px;
-            direction: ltr; /* Ensure phone entry layout is clean */
+            gap: 8px;
+            direction: ltr;
+            width: 100%;
         }
 
         .country-code {
             background-color: #FFFFFF;
             border: 1.5px solid #E2E8F0;
             border-radius: 12px;
-            padding: 0 15px;
+            padding: 0 14px;
             font-weight: 700;
+            font-size: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--teal-dark);
             direction: ltr;
+            flex-shrink: 0;
         }
 
         .phone-input-group .form-control {
-            padding-right: 15px;
+            padding-right: 14px;
+            padding-left: 14px;
             text-align: left;
+            min-width: 0;
         }
 
         /* Summary Box */
         .summary-box {
             background: rgba(0, 143, 149, 0.04);
-            border-right: 4px solid var(--teal);
-            border-left: none;
             border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 25px;
+            padding: 18px;
+            margin-bottom: 22px;
             box-shadow: 0 4px 15px rgba(0, 143, 149, 0.02);
             border: 1px solid rgba(0, 143, 149, 0.08);
             border-right: 4px solid var(--teal);
@@ -288,7 +303,7 @@
 
         .summary-box h4 {
             font-size: 15px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             font-weight: 800;
             color: var(--teal-dark);
             display: flex;
@@ -299,7 +314,9 @@
         .summary-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 12px;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
             font-size: 13.5px;
             border-bottom: 1px dashed #E2E8F0;
             padding-bottom: 8px;
@@ -314,17 +331,19 @@
         .summary-label {
             color: var(--text-gray);
             font-weight: 600;
+            flex-shrink: 0;
         }
 
         .summary-value {
             color: var(--text-dark);
             font-weight: 700;
             text-align: left;
+            word-break: break-word;
         }
 
         .highlight-value {
             color: var(--teal);
-            font-size: 17px;
+            font-size: clamp(15px, 2.5vw, 17px);
             font-weight: 800;
         }
 
@@ -332,12 +351,12 @@
         .button-group {
             display: flex;
             gap: 12px;
-            margin-top: 25px;
+            margin-top: 22px;
         }
 
         .btn {
             flex: 1;
-            padding: 15px;
+            padding: 14px 16px;
             border-radius: 12px;
             font-size: 15px;
             font-weight: 800;
@@ -348,6 +367,7 @@
             justify-content: center;
             align-items: center;
             gap: 8px;
+            min-width: 0;
         }
 
         .btn-primary {
@@ -374,13 +394,14 @@
 
         .btn i {
             font-size: 14px;
+            flex-shrink: 0;
         }
 
         .form-step {
             display: none;
             opacity: 0;
-            transform: translateX(-20px);
-            transition: all 0.35s ease-in-out;
+            transform: translateX(-16px);
+            transition: all 0.3s ease-in-out;
         }
 
         .form-step.active {
@@ -388,13 +409,54 @@
             opacity: 1;
             transform: translateX(0);
         }
+
+        /* Mobile Screens (<= 480px) */
+        @media (max-width: 480px) {
+            body {
+                align-items: flex-start;
+                padding: 16px 12px;
+            }
+
+            .form-container {
+                padding: 24px 18px;
+                border-radius: 20px;
+            }
+
+            .summary-box {
+                padding: 14px;
+            }
+
+            .summary-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                text-align: right;
+            }
+
+            .summary-value {
+                text-align: right;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 13px 14px;
+                font-size: 14.5px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+    <div class="orb-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
 
     <div class="form-container">
         <!-- Cash Plus Logo -->
@@ -429,7 +491,7 @@
             <!-- Step 1: Loan Details -->
             <div class="form-step active" id="step-1">
                 <div class="form-group">
-                    <label>نوع القرض</label>
+                    <label for="loanType">نوع القرض</label>
                     <div class="input-wrapper">
                         <select class="form-control" id="loanType" required>
                             <option value="" disabled selected>اختر نوع القرض...</option>
@@ -442,14 +504,14 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>مبلغ القرض (درهم مغربي)</label>
+                    <label for="loanAmount">مبلغ القرض (درهم مغربي)</label>
                     <div class="input-wrapper">
                         <i class="fa-solid fa-money-bill-wave"></i>
                         <input type="number" class="form-control" id="loanAmount" placeholder="مثال: 10000" min="1000" max="50000" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>مدة السداد</label>
+                    <label for="loanTerm">مدة السداد</label>
                     <div class="input-wrapper">
                         <select class="form-control" id="loanTerm" required>
                             <option value="" disabled selected>اختر المدة...</option>
@@ -463,7 +525,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>الهدف من القرض</label>
+                    <label for="loanPurpose">الهدف من القرض</label>
                     <textarea class="form-control" id="loanPurpose" placeholder="يرجى ذكر سبب طلب التمويل باختصار..." required></textarea>
                 </div>
 
@@ -475,28 +537,28 @@
             <!-- Step 2: Personal Info -->
             <div class="form-step" id="step-2">
                 <div class="form-group">
-                    <label>الاسم الشخصي</label>
+                    <label for="firstName">الاسم الشخصي</label>
                     <div class="input-wrapper">
                         <i class="fa-regular fa-user"></i>
                         <input type="text" class="form-control" id="firstName" placeholder="الاسم الشخصي كما في البطاقة الوطنية" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>الاسم العائلي</label>
+                    <label for="lastName">الاسم العائلي</label>
                     <div class="input-wrapper">
                         <i class="fa-regular fa-user"></i>
                         <input type="text" class="form-control" id="lastName" placeholder="الاسم العائلي كما في البطاقة الوطنية" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>البريد الإلكتروني</label>
+                    <label for="email">البريد الإلكتروني</label>
                     <div class="input-wrapper">
                         <i class="fa-regular fa-envelope"></i>
                         <input type="email" class="form-control" id="email" placeholder="example@domain.ma" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>رقم هاتف كاش بلوس موبايل</label>
+                    <label for="phone">رقم هاتف كاش بلوس موبايل</label>
                     <div class="phone-input-group">
                         <div class="country-code">+212</div>
                         <input type="tel" class="form-control" id="phone" placeholder="612345678" maxlength="9" pattern="[5-7][0-9]{8}" required>
@@ -512,7 +574,7 @@
             <!-- Step 3: Financial Profile -->
             <div class="form-step" id="step-3">
                 <div class="form-group">
-                    <label>الوضعية المهنية</label>
+                    <label for="empStatus">الوضعية المهنية</label>
                     <div class="input-wrapper">
                         <select class="form-control" id="empStatus" required>
                             <option value="" disabled selected>اختر الوضعية المهنية...</option>
@@ -527,7 +589,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>قطاع النشاط</label>
+                    <label for="empSector">قطاع النشاط</label>
                     <div class="input-wrapper">
                         <select class="form-control" id="empSector" required>
                             <option value="" disabled selected>اختر قطاع النشاط...</option>
@@ -544,7 +606,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>الدخل الشهري التقديري (درهم مغربي)</label>
+                    <label for="monthlyIncome">الدخل الشهري التقديري (درهم مغربي)</label>
                     <div class="input-wrapper">
                         <i class="fa-solid fa-wallet"></i>
                         <input type="number" class="form-control" id="monthlyIncome" placeholder="مثال: 5000" required>
@@ -582,7 +644,6 @@
 
     <script>
         const stepTitles = ["الخطوة 1: تفاصيل القرض", "الخطوة 2: المعلومات الشخصية", "الخطوة 3: الملف المالي"];
-        // Moroccan micro-finance indicative rate: 8.5% annual
         const ANNUAL_INTEREST_RATE = 0.085;
 
         function validateCurrentStep(stepNumber) {
@@ -608,7 +669,7 @@
         function updateUI(step) {
             document.querySelectorAll('.form-step').forEach(el => {
                 el.classList.remove('active');
-                setTimeout(() => el.style.display = 'none', 350);
+                setTimeout(() => el.style.display = 'none', 300);
             });
 
             const targetEl = document.getElementById(`step-${step}`);
@@ -616,7 +677,7 @@
                 targetEl.style.display = 'block';
                 void targetEl.offsetWidth;
                 targetEl.classList.add('active');
-            }, 350);
+            }, 300);
 
             document.getElementById('step-indicator').innerText = stepTitles[step - 1];
 
